@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: authentication-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/RoomifyAuth}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:roomify-auth-change-me-super-secret-32chars}
+    issuer: roomify-auth-api
+    access-token-ttl: 15m
+  auth:
+    refresh-token-ttl: 14d
+    email-verification-ttl: 24h
+    password-reset-ttl: 30m
+    otp-ttl: 5m
+    expose-debug-otp: ${EXPOSE_DEBUG_OTP:false}
+    kafka-auth-topic: auth.events
